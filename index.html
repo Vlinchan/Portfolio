@@ -1,344 +1,628 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vinayaka Linchan — AI & ML Engineer</title>
-    <link rel="stylesheet" href="style.css" />
-    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
-  </head>
-  <body>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinayaka Linchan — AI/ML Engineer, Developer &amp; IT Admin</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Scroll progress indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-    <!-- Cursor glow -->
-    <div class="cursor-glow" id="cursorGlow"></div>
+  <!-- Ambient cursor glow & subtle architectural grid -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="particles" id="particles" aria-hidden="true"></div>
 
-    <!-- Animated background grid -->
-    <div class="bg-grid"></div>
+  <!-- ========== HEADER ========== -->
+  <header class="header" id="header">
+    <a href="#home" class="logo">
+      <span class="logo-mark">VL</span>
+      <span class="logo-text">Vinayaka<span>.</span></span>
+    </a>
 
-    <!-- Floating particles -->
-    <div class="particles" id="particles"></div>
+    <nav class="navbar" id="navbar" aria-label="Primary Navigation">
+      <a href="#home" data-section="home" class="active">Home</a>
+      <a href="#now" data-section="now">Now</a>
+      <a href="#experience" data-section="experience">Experience</a>
+      <a href="#projects" data-section="projects">Projects</a>
+      <a href="#playground" data-section="playground">3D Lab</a>
+      <a href="#about" data-section="about">About</a>
+      <a href="#contact" data-section="contact">Contact</a>
+    </nav>
 
-    <!-- ========== HEADER ========== -->
-    <header class="header" id="header">
-      <a href="#home" class="logo">VL<span>.</span></a>
+    <div class="header-actions">
+      <button type="button" class="icon-pill-btn cmd-trigger" id="cmdOpenBtn" title="Quick Jump (Ctrl+K / Cmd+K)">
+        <i class="bx bx-search"></i>
+        <span>Quick Jump</span>
+        <kbd>⌘K</kbd>
+      </button>
 
-      <i class="bx bx-menu" id="menu-icon"></i>
+      <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Switch theme" title="Toggle Obsidian Dark / Warm Cream">
+        <i class="bx bx-sun" id="themeIcon"></i>
+      </button>
 
-      <nav class="navbar">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-      </nav>
+      <a href="assets/Vinayaka_Linchan_Resume.pdf" download class="btn btn-primary btn-sm nav-cv-btn">
+        <i class="bx bx-download"></i>
+        <span>CV</span>
+      </a>
 
-      <a href="#contact" class="gradient-btn">Let's Talk</a>
-    </header>
+      <button type="button" class="icon-btn menu-toggle" id="menuIcon" aria-label="Toggle navigation menu">
+        <i class="bx bx-menu"></i>
+      </button>
+    </div>
+  </header>
 
-    <!-- ========== HOME ========== -->
+  <main>
+    <!-- ========== HERO SECTION ========== -->
     <section class="home" id="home">
-      <div class="home-content">
-        <div class="tag-line"><span class="dot"></span> Open to opportunities</div>
-        <h1>Hi, I'm <br><span class="gradient-text">Vinayaka<br>Linchan</span></h1>
-        <h3>AI & ML Engineer <span class="amp">&</span> Developer</h3>
-        <p>
-          Pushing the boundaries of artificial intelligence and software development — designing, training, and deploying next-generation applications where smart algorithms meet seamless user experiences.
-        </p>
-
-        <div class="social-icons">
-          <a href="https://github.com/Vlinchan" aria-label="GitHub"><i class="bx bxl-github"></i></a>
-          <a href="https://www.linkedin.com/in/vinayaka-linchan-14747926b/" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
-          <a href="https://www.instagram.com/linchanvinayaka/" aria-label="Instagram"><i class="bx bxl-instagram-alt"></i></a>
+      <div class="home-content reveal visible">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>IT Admin @ <strong>CIM Tools Pvt. Ltd.</strong></span>
+          <span class="pill-sep">·</span>
+          <span class="pill-accent">Open to opportunities</span>
         </div>
 
+        <div class="hero-identity">
+          <div class="hero-avatar-ring">
+            <img src="assets/images/Image.jpg" alt="Vinayaka Linchan" class="hero-avatar-img" id="heroAvatarImg" />
+            <span class="hero-online-dot" title="Bengaluru, India"></span>
+          </div>
+          <div class="hero-title-group">
+            <h1>Hi, I'm <span class="gradient-text">Vinayaka Linchan</span></h1>
+            <h3>AI &amp; ML Engineer <span class="amp">·</span> Developer <span class="amp">·</span> IT Admin</h3>
+          </div>
+        </div>
+
+        <p class="hero-desc">
+          Pushing the boundaries of artificial intelligence, software development, and IT infrastructure — from training autonomous AI agents and crafting 2D games to managing enterprise networks and high-performance gaming setups.
+        </p>
+
         <div class="btn-group">
-          <a href="#contact" class="btn btn-primary">Hire Me</a>
-          <a href="assets/Vinayaka_Linchan_Resume.pdf" download class="btn btn-outline">Download CV</a>
+          <a href="#projects" class="btn btn-primary">
+            <span>Explore Projects</span>
+            <i class="bx bx-right-arrow-alt"></i>
+          </a>
+          <a href="#playground" class="btn btn-outline">
+            <i class="bx bx-joystick"></i>
+            <span>3D Gaming Lab</span>
+          </a>
+          <button type="button" class="btn btn-ghost" id="openResumeBtn">
+            <i class="bx bx-file"></i>
+            <span>Resume Preview</span>
+          </button>
+        </div>
+
+        <div class="hero-bottom-row">
+          <div class="social-icons">
+            <a href="https://github.com/Vlinchan" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bx bxl-github"></i></a>
+            <a href="https://www.linkedin.com/in/vinayaka-linchan-14747926b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
+            <a href="https://www.instagram.com/linchanvinayaka/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bx bxl-instagram-alt"></i></a>
+          </div>
+
+          <div class="hero-kpis">
+            <div class="kpi-chip"><strong>4+</strong><span>Projects</span></div>
+            <div class="kpi-chip"><strong>2</strong><span>IT Roles</span></div>
+            <div class="kpi-chip"><strong>∞</strong><span>Curiosity</span></div>
+          </div>
         </div>
       </div>
 
-      <!-- 3D Anime Character -->
-      <div class="hero-3d-wrap">
-
+      <!-- 3D Anime Character Showcase (loads ./models/animeGirl.glb via animeModel.js) -->
+      <div class="hero-3d-wrap reveal visible">
         <canvas id="three-canvas"></canvas>
 
         <div class="canvas-hint">
           <i class="bx bx-mouse"></i>
-          <span>Move cursor to interact</span>
+          <span>Move cursor or click character</span>
         </div>
 
-      </div>
-
-
-      
-        <!-- Floating stats -->
         <div class="float-badge badge-1">
           <i class="bx bx-brain"></i>
           <div>
             <strong>AI Models</strong>
-            <span>Trained & Deployed</span>
+            <span>Trained &amp; Deployed</span>
           </div>
         </div>
+
         <div class="float-badge badge-2">
-          <i class="bx bx-code-alt"></i>
+          <i class="bx bx-network-chart"></i>
           <div>
-            <strong>4+ Projects</strong>
-            <span>Production Ready</span>
+            <strong>IT &amp; Networking</strong>
+            <span>CIM Tools Pvt. Ltd.</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ========== ABOUT ========== -->
-    <section class="about" id="about">
-      <div class="about-visual">
-        <div class="about-img-wrap">
-          <img src="assets/images/Image.jpg" alt="Vinayaka Linchan" />
-          <div class="img-ring"></div>
-          <div class="img-ring ring-2"></div>
-        </div>
-        <!-- Skills pills -->
-        <div class="skills-cloud">
-          <span>Python</span><span>TensorFlow</span><span>PyTorch</span>
-          <span>LangChain</span><span>Godot</span><span>Android</span>
-          <span>Kotlin</span><span>Firebase</span><span>React</span>
-          <span>OpenCV</span><span>Diffusion Models</span><span>FastAPI</span>
-        </div>
-      </div>
-
-      <div class="about-content">
-        <div class="section-label">About Me</div>
-        <h2>Bridging <span class="gradient-text">Intelligence</span><br>& Experience</h2>
-        <p>
-          A forward-thinking developer specializing in bridging the gap between intelligent automation and interactive user experiences. From training autonomous AI agents to crafting immersive game mechanics and building scalable web applications — I turn complex technical challenges into seamless digital solutions.
-        </p>
-        <p>
-          I thrive at the intersection of clean code, smart logic, and impactful design.
-        </p>
-
-        <div class="about-stats">
-          <div class="stat">
-            <strong>4+</strong>
-            <span>Projects Built</span>
+    <!-- ========== CURRENTLY WORKING (NOW) BENTO ========== -->
+    <section class="section-alt" id="now">
+      <div class="container">
+        <div class="section-head-split reveal">
+          <div>
+            <div class="section-label">Currently Working On</div>
+            <h2>What I'm Focused On <span class="gradient-text">Now</span></h2>
           </div>
-          <div class="stat">
-            <strong>3+</strong>
-            <span>Domains Mastered</span>
-          </div>
-          <div class="stat">
-            <strong>∞</strong>
-            <span>Curiosity</span>
-          </div>
+          <p class="section-sub">
+            Combining hands-on enterprise IT &amp; network administration with AI engineering, game development, and full-stack software builds.
+          </p>
         </div>
 
-        <a href="assets/Vinayaka_Linchan_Resume.pdf" download class="btn btn-primary">Download Resume</a>
-      </div>
-    </section>
+        <div class="bento-grid">
+          <article class="surface-card spotlight-card bento-main reveal">
+            <div class="bento-top">
+              <span class="live-badge"><span class="live-dot"></span> Active Role</span>
+              <span class="mono-tag">PRESENT</span>
+            </div>
+            <h3>IT Admin</h3>
+            <p class="company-accent">CIM Tools Pvt. Ltd.</p>
+            <p class="card-body">
+              Handling enterprise networking tasks, network administration, connectivity reliability, and day-to-day IT infrastructure operations across the organization.
+            </p>
+            <div class="tag-row">
+              <span>Enterprise Networking</span>
+              <span>IT Administration</span>
+              <span>Network Reliability</span>
+              <span>Troubleshooting</span>
+            </div>
+          </article>
 
-    <!-- ========== SERVICES ========== -->
-    <section class="services" id="services">
-      <div class="section-header">
-        <div class="section-label">What I Do</div>
-        <h2>My <span class="gradient-text">Services</span></h2>
-      </div>
-
-      <div class="services-container">
-        <div class="service-box">
-          <div class="service-icon"><i class="bx bx-bot"></i></div>
-          <div class="service-number">01</div>
-          <h4>AI Agent Architecture</h4>
-          <p>Designing autonomous, intelligent AI agents that automate complex workflows. I build systems capable of reasoning, tool integration, and executing data-driven tasks independently.</p>
-          <div class="service-line"></div>
-        </div>
-
-        <div class="service-box">
-          <div class="service-icon"><i class="bx bx-game"></i></div>
-          <div class="service-number">02</div>
-          <h4>Immersive Game Dev</h4>
-          <p>Crafting interactive, high-performance gameplay experiences from concept to deployment. Focused on smooth mechanics, robust game logic, and engaging user journeys.</p>
-          <div class="service-line"></div>
-        </div>
-
-        <div class="service-box">
-          <div class="service-icon"><i class="bx bx-window-alt"></i></div>
-          <div class="service-number">03</div>
-          <h4>Full-Stack Web Apps</h4>
-          <p>Architecting production-ready web applications paired with pixel-perfect design. Clean code, intuitive UX, and highly scalable digital infrastructure.</p>
-          <div class="service-line"></div>
+          <article class="surface-card spotlight-card bento-side reveal">
+            <div class="mono-tag accent-text">AT A GLANCE</div>
+            <p class="card-body">
+              Forward-thinking developer and IT administrator bridging intelligent automation with real-world systems — clean code, smart logic, dependable networks, and immersive interactive design.
+            </p>
+            <div class="meta-list">
+              <div class="meta-item">
+                <i class="bx bxs-graduation"></i>
+                <div>
+                  <strong>Visvesvaraya Technological University</strong>
+                  <span>Education · Karnataka, India</span>
+                </div>
+              </div>
+              <div class="meta-item">
+                <i class="bx bx-map"></i>
+                <div>
+                  <strong>Bengaluru, Karnataka</strong>
+                  <span>On-site &amp; Remote Ready</span>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ========== PROJECTS ========== -->
-    <section class="projects" id="projects">
-      <div class="section-header">
-        <div class="section-label">Portfolio</div>
-        <h2>Featured <span class="gradient-text">Projects</span></h2>
-      </div>
+    <!-- ========== WORK EXPERIENCE TIMELINE ========== -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-head-split reveal">
+          <div>
+            <div class="section-label">Career Journey</div>
+            <h2>Work <span class="gradient-text">Experience</span></h2>
+          </div>
+          <div class="filter-bar" id="expFilters">
+            <button type="button" class="filter-pill active" data-exp-filter="all">All Roles</button>
+            <button type="button" class="filter-pill" data-exp-filter="networking">Networking</button>
+            <button type="button" class="filter-pill" data-exp-filter="hardware">PC Fleet &amp; Consoles</button>
+            <button type="button" class="filter-pill" data-exp-filter="operations">Operations</button>
+          </div>
+        </div>
 
-      <div class="projects-box">
-        <div class="project-card">
-          <div class="project-img">
-            <img src="assets/images/cat.png" alt="Pink Cat Game" />
-            <div class="project-overlay">
-              <a href="https://github.com/Vlinchan/Pink-cat" target="_blank" rel="noopener noreferrer" class="overlay-btn">
-                <i class="bx bxl-github"></i> View Code
+        <div class="timeline" id="experienceList">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FEATURED PROJECTS ========== -->
+    <section class="section-alt" id="projects">
+      <div class="container">
+        <div class="section-head-split reveal">
+          <div>
+            <div class="section-label">Portfolio</div>
+            <h2>Featured <span class="gradient-text">Projects</span></h2>
+          </div>
+          <div class="filter-bar" id="projectFilters">
+            <button type="button" class="filter-pill active" data-project-filter="all">All (4)</button>
+            <button type="button" class="filter-pill" data-project-filter="AI & ML">AI &amp; ML</button>
+            <button type="button" class="filter-pill" data-project-filter="Mobile">Mobile</button>
+            <button type="button" class="filter-pill" data-project-filter="Game Dev">Game Dev</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Populated dynamically by script.js using your real assets/images/*.png -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== INTERACTIVE 3D GAMING SANDBOX ========== -->
+    <section id="playground">
+      <div class="container">
+        <div class="section-head-split reveal">
+          <div>
+            <div class="section-label">Interactive 3D Playground</div>
+            <h2>Gamer's <span class="gradient-text">3D Sandbox</span></h2>
+            <p class="section-sub">
+              Optimized low-poly Three.js WebGL — walk the neon block, jack &amp; drive the sports car with Nitro boost, customize underglow in 360° Sim Showroom, or trigger character emotes. Auto-pauses off-screen.
+            </p>
+          </div>
+          <div class="filter-bar" id="labModeTabs">
+            <button type="button" class="filter-pill active" data-lab-mode="heist"><i class="bx bx-car"></i> Street Heist</button>
+            <button type="button" class="filter-pill" data-lab-mode="showroom"><i class="bx bx-tachometer"></i> Sim Showroom</button>
+            <button type="button" class="filter-pill" data-lab-mode="gamer"><i class="bx bx-joystick"></i> Emotes</button>
+          </div>
+        </div>
+
+        <div class="surface-card lab-shell reveal">
+          <div class="lab-toolbar">
+            <div class="lab-telemetry">
+              <span class="live-badge"><span class="live-dot"></span><span id="labStateText">ON FOOT</span></span>
+              <span class="telemetry-chip">SPEED <strong id="labSpeed">0</strong> KM/H</span>
+              <span class="telemetry-chip">FPS <strong id="labFps">60</strong></span>
+            </div>
+            <div class="lab-actions">
+              <button type="button" class="btn-chip" id="labQualityBtn">Quality: High</button>
+              <button type="button" class="btn-chip" id="labPauseBtn">Pause 3D</button>
+              <button type="button" class="btn-chip" id="labResetBtn">Reset</button>
+            </div>
+          </div>
+
+          <div class="lab-viewport" id="labViewport">
+            <div class="lab-fallback hidden" id="labFallback">
+              <i class="bx bx-chip"></i>
+              <p>WebGL 3D is unavailable in this browser.</p>
+            </div>
+
+            <div class="lab-hint-pill">
+              <span id="labHintText">WASD / Arrows or D-Pad to walk · Near car? Press F or click Jack Car!</span>
+            </div>
+
+            <!-- Heist Controls -->
+            <div class="lab-overlay-bottom" id="labHeistControls">
+              <div class="dpad">
+                <div></div>
+                <button type="button" data-pad="up" aria-label="Move forward"><i class="bx bx-chevron-up"></i></button>
+                <div></div>
+                <button type="button" data-pad="left" aria-label="Turn left"><i class="bx bx-chevron-left"></i></button>
+                <button type="button" data-pad="down" aria-label="Move back"><i class="bx bx-chevron-down"></i></button>
+                <button type="button" data-pad="right" aria-label="Turn right"><i class="bx bx-chevron-right"></i></button>
+              </div>
+              <div class="heist-action-btns">
+                <button type="button" class="btn btn-primary btn-sm" id="labJackBtn">
+                  <i class="bx bx-key"></i>
+                  <span id="labJackLabel">Jack Car (F)</span>
+                </button>
+                <button type="button" class="btn btn-nitro btn-sm" id="labNitroBtn">
+                  <i class="bx bxs-flame"></i>
+                  <span>Nitro (Space)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Showroom Controls -->
+            <div class="lab-overlay-bottom hidden" id="labShowroomControls">
+              <div class="swatch-bar">
+                <span>Underglow:</span>
+                <button type="button" class="swatch active" data-glow="#ff6a2b" style="background:#ff6a2b" aria-label="Orange glow"></button>
+                <button type="button" class="swatch" data-glow="#06b6d4" style="background:#06b6d4" aria-label="Cyan glow"></button>
+                <button type="button" class="swatch" data-glow="#10b981" style="background:#10b981" aria-label="Emerald glow"></button>
+                <button type="button" class="swatch" data-glow="#ec4899" style="background:#ec4899" aria-label="Pink glow"></button>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="labRevBtn">
+                <i class="bx bx-bolt-circle"></i>
+                <span>Rev Engine &amp; Nitro</span>
+              </button>
+            </div>
+
+            <!-- Emote Controls -->
+            <div class="lab-overlay-bottom center hidden" id="labGamerControls">
+              <div class="emote-bar">
+                <button type="button" class="emote-btn" data-emote="wave">Wave Hello</button>
+                <button type="button" class="emote-btn" data-emote="jump">Victory Jump</button>
+                <button type="button" class="emote-btn" data-emote="spin">360° Flex</button>
+                <button type="button" class="emote-btn active" data-emote="gaming">Controller Grind</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT, SKILLS & SERVICES ========== -->
+    <section class="section-alt" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-visual reveal">
+            <div class="about-img-wrap">
+              <img src="assets/images/Image.jpg" alt="Vinayaka Linchan" />
+              <div class="img-ring"></div>
+              <div class="img-ring ring-2"></div>
+            </div>
+            <div class="filter-bar center" id="skillFilters">
+              <button type="button" class="filter-pill active" data-skill-cat="all">All Skills</button>
+              <button type="button" class="filter-pill" data-skill-cat="AI & ML">AI &amp; ML</button>
+              <button type="button" class="filter-pill" data-skill-cat="Dev & Game">Dev &amp; Game</button>
+              <button type="button" class="filter-pill" data-skill-cat="IT & Networking">IT &amp; Net</button>
+            </div>
+            <div class="skills-cloud" id="skillsCloud">
+              <!-- Populated by script.js -->
+            </div>
+          </div>
+
+          <div class="about-content reveal">
+            <div class="section-label">About Me</div>
+            <h2>Bridging <span class="gradient-text">Intelligence</span> &amp; Real-World Ops</h2>
+            <p>
+              A forward-thinking developer and IT administrator specializing in bridging the gap between intelligent automation, interactive user experiences, and dependable infrastructure. From training autonomous AI agents and crafting 2D games to managing gaming cafe fleets and enterprise networks — I turn complex technical challenges into seamless solutions.
+            </p>
+            <p>
+              I thrive at the intersection of clean code, smart logic, and impactful design.
+            </p>
+
+            <div class="about-stats">
+              <div class="stat"><strong>4+</strong><span>Projects Built</span></div>
+              <div class="stat"><strong>4</strong><span>Domains</span></div>
+              <div class="stat"><strong>∞</strong><span>Curiosity</span></div>
+            </div>
+
+            <div class="btn-group">
+              <a href="assets/Vinayaka_Linchan_Resume.pdf" download class="btn btn-primary">
+                <i class="bx bx-download"></i>
+                <span>Download Resume</span>
+              </a>
+              <button type="button" class="btn btn-outline" id="aboutResumeBtn">
+                <i class="bx bx-show"></i>
+                <span>Quick Preview</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Services / Core Capabilities -->
+        <div class="services-wrap" id="services">
+          <div class="section-header reveal">
+            <div class="section-label center">What I Do</div>
+            <h2>Core <span class="gradient-text">Capabilities</span></h2>
+          </div>
+
+          <div class="services-grid">
+            <article class="surface-card spotlight-card service-box reveal">
+              <div class="service-icon"><i class="bx bx-bot"></i></div>
+              <div class="service-number">01</div>
+              <h4>AI Agent Architecture</h4>
+              <p>Designing autonomous AI agents that automate complex workflows with reasoning, tool integration, and data-driven execution.</p>
+            </article>
+
+            <article class="surface-card spotlight-card service-box reveal">
+              <div class="service-icon"><i class="bx bx-game"></i></div>
+              <div class="service-number">02</div>
+              <h4>Immersive Game Dev</h4>
+              <p>Crafting interactive, responsive gameplay experiences from concept to deployment with clean physics and engaging loops.</p>
+            </article>
+
+            <article class="surface-card spotlight-card service-box reveal">
+              <div class="service-icon"><i class="bx bx-window-alt"></i></div>
+              <div class="service-number">03</div>
+              <h4>Full-Stack &amp; Mobile</h4>
+              <p>Architecting production-ready web and Android apps using React, FastAPI, Kotlin, and Firebase with intuitive UX.</p>
+            </article>
+
+            <article class="surface-card spotlight-card service-box reveal">
+              <div class="service-icon"><i class="bx bx-server"></i></div>
+              <div class="service-number">04</div>
+              <h4>IT &amp; Networking Ops</h4>
+              <p>Administering enterprise networks, managing multi-PC fleets and updates, and configuring PS5 and racing sim setups.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT SECTION (CONNECTED TO EMAILJS) ========== -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-inner">
+          <div class="contact-left reveal">
+            <div class="section-label">Get In Touch</div>
+            <h2>Let's <span class="gradient-text">Build</span> Something Great</h2>
+            <p>
+              Have a project in mind, need an AI/ML developer or IT &amp; network specialist, or just want to talk tech and gaming? Drop a message below — it sends straight to my inbox via EmailJS.
+            </p>
+
+            <div class="contact-links">
+              <a href="https://github.com/Vlinchan" target="_blank" rel="noopener noreferrer" class="contact-link">
+                <i class="bx bxl-github"></i>
+                <span>github.com/Vlinchan</span>
+              </a>
+              <a href="https://www.linkedin.com/in/vinayaka-linchan-14747926b/" target="_blank" rel="noopener noreferrer" class="contact-link">
+                <i class="bx bxl-linkedin"></i>
+                <span>LinkedIn Profile</span>
+              </a>
+              <a href="https://www.instagram.com/linchanvinayaka/" target="_blank" rel="noopener noreferrer" class="contact-link">
+                <i class="bx bxl-instagram-alt"></i>
+                <span>@linchanvinayaka</span>
               </a>
             </div>
           </div>
-          <div class="project-info">
-            <div class="project-tags"><span>Godot</span><span>Game Dev</span><span>2D</span></div>
-            <h3>Pink Cat Game 2D Platformer</h3>
-            <p>A fun 2D platformer built with Godot Engine. Player controls a pink cat character with movement, jumping, and enemy avoidance — demonstrating core game development concepts.</p>
-          </div>
-        </div>
 
-        <div class="project-card">
-          <div class="project-img">
-            <img src="assets/images/fashion.png" alt="Fashion Recommendation" />
-            <div class="project-overlay">
-              <a href="https://github.com/Vlinchan/Fashion-Recommendation-System" target="_blank" rel="noopener noreferrer" class="overlay-btn">
-                <i class="bx bxl-github"></i> View Code
-              </a>
+          <form id="contact-form" class="surface-card contact-form reveal">
+            <div class="form-row">
+              <div class="input-wrap">
+                <input type="text" name="name" placeholder="Full Name *" required />
+              </div>
+              <div class="input-wrap">
+                <input type="email" name="email" placeholder="Email *" required />
+              </div>
             </div>
-          </div>
-          <div class="project-info">
-            <div class="project-tags"><span>Computer Vision</span><span>Diffusion Models</span><span>AI</span></div>
-            <h3>Fashion Recommendation System</h3>
-            <p>Smart AI-powered system that suggests similar outfits and lets users virtually try them on using state-of-the-art diffusion models, combining CV + deep learning + generative AI.</p>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <div class="project-img">
-            <img src="assets/images/emp.png" alt="Employee Tracker" />
-            <div class="project-overlay">
-              <a href="https://github.com/Vlinchan/EmployeeTracker" target="_blank" rel="noopener noreferrer" class="overlay-btn">
-                <i class="bx bxl-github"></i> View Code
-              </a>
+            <div class="form-row">
+              <div class="input-wrap">
+                <input type="tel" name="phone" placeholder="Phone Number" />
+              </div>
+              <div class="input-wrap">
+                <input type="text" name="subject" placeholder="Subject" />
+              </div>
             </div>
-          </div>
-          <div class="project-info">
-            <div class="project-tags"><span>Kotlin</span><span>Android</span><span>Firebase</span></div>
-            <h3>Employee Performance Tracker</h3>
-            <p>Native Android app for managing workforce metrics, attendance, and daily performance. Built with Kotlin, Room SQLite, and Firebase Auth for offline-first reliability.</p>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <div class="project-img">
-            <img src="assets/images/aistory.png" alt="AI Story Teller" />
-            <div class="project-overlay">
-              <a href="https://github.com/Vlinchan/Ai_story_teller" target="_blank" rel="noopener noreferrer" class="overlay-btn">
-                <i class="bx bxl-github"></i> View Code
-              </a>
+            <div class="input-wrap full">
+              <textarea name="message" placeholder="Your Message *" rows="5" required></textarea>
             </div>
-          </div>
-          <div class="project-info">
-            <div class="project-tags"><span>Python</span><span>Generative AI</span><span>NLP</span></div>
-            <h3>AI Story Teller</h3>
-            <p>Interactive app that generates personalized narrative experiences using state-of-the-art generative AI models. Crafts dynamic stories from custom prompts, genres, and characters.</p>
-          </div>
+            <button type="submit" class="btn btn-primary send-btn" id="sendBtn">
+              <span>Send Message</span>
+              <i class="bx bx-send"></i>
+            </button>
+          </form>
         </div>
       </div>
     </section>
+  </main>
 
-    <!-- ========== CONTACT ========== -->
-    <section class="contact" id="contact">
-      <div class="contact-inner">
-        <div class="contact-left">
-          <div class="section-label">Get In Touch</div>
-          <h2>Let's <span class="gradient-text">Build</span><br>Something Great</h2>
-          <p>Have a project in mind or just want to chat about AI and tech? I'm always open to exciting opportunities and collaborations.</p>
-
-          <div class="contact-links">
-            <a href="https://github.com/Vlinchan" class="contact-link">
-              <i class="bx bxl-github"></i>
-              <span>github.com/Vlinchan</span>
-            </a>
-            <a href="https://www.linkedin.com/in/vinayaka-linchan-14747926b/" class="contact-link">
-              <i class="bx bxl-linkedin"></i>
-              <span>LinkedIn Profile</span>
-            </a>
-            <a href="https://www.instagram.com/linchanvinayaka/" class="contact-link">
-              <i class="bx bxl-instagram-alt"></i>
-              <span>@linchanvinayaka</span>
-            </a>
-          </div>
-        </div>
-
-        <form id="contact-form" class="contact-form">
-          <div class="form-row">
-            <div class="input-wrap">
-              <input type="text" name="name" placeholder="Full Name" required />
-            </div>
-            <div class="input-wrap">
-              <input type="email" name="email" placeholder="Email" required />
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="input-wrap">
-              <input type="tel" name="phone" placeholder="Phone Number" />
-            </div>
-            <div class="input-wrap">
-              <input type="text" name="subject" placeholder="Subject" />
-            </div>
-          </div>
-          <div class="input-wrap full">
-            <textarea name="message" placeholder="Your Message" rows="6" required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary send-btn">
-            <span>Send Message</span>
-            <i class="bx bx-send"></i>
-          </button>
-        </form>
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="#home" class="footer-logo">VL<span>.</span></a>
+      <ul class="footer-links">
+        <li><a href="#now">Now</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#playground">3D Lab</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="footer-social">
+        <a href="https://github.com/Vlinchan" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bx bxl-github"></i></a>
+        <a href="https://www.linkedin.com/in/vinayaka-linchan-14747926b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
+        <a href="https://www.instagram.com/linchanvinayaka/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bx bxl-instagram-alt"></i></a>
       </div>
-    </section>
-
-    <!-- ========== FOOTER ========== -->
-    <footer class="footer">
-      <div class="footer-inner">
-        <a href="#home" class="footer-logo">VL<span>.</span></a>
-        <ul class="footer-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-        <div class="footer-social">
-          <a href="https://github.com/Vlinchan"><i class="bx bxl-github"></i></a>
-          <a href="https://www.linkedin.com/in/vinayaka-linchan-14747926b/"><i class="bx bxl-linkedin"></i></a>
-          <a href="https://www.instagram.com/linchanvinayaka/"><i class="bx bxl-instagram-alt"></i></a>
-        </div>
-        <p class="copyright">© 2025 Vinayaka Linchan HV. All rights reserved.</p>
-      </div>
-    </footer>
-
-    <!-- Toast -->
-    <div id="toast" class="toast">
-      <i class="bx bx-check-circle"></i>
-      Message sent! I'll get back to you soon 🚀
+      <p class="copyright">© 2026 Vinayaka Linchan HV. All rights reserved.</p>
     </div>
+  </footer>
 
-    <!--Import Maps-->
+  <!-- ========== PROJECT DETAIL MODAL ========== -->
+  <div class="modal-backdrop hidden" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="modal-panel">
+      <div class="pm-hero">
+        <img id="pmImg" src="" alt="" />
+        <button type="button" class="modal-close-btn" id="pmClose" aria-label="Close modal"><i class="bx bx-x"></i></button>
+        <div class="pm-hero-caption">
+          <span class="pm-cat" id="pmCat"></span>
+          <h3 id="pmTitle"></h3>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p id="pmDesc"></p>
+        <div class="modal-block">
+          <h4>Key Highlights</h4>
+          <ul id="pmHighlights"></ul>
+        </div>
+        <div class="modal-block">
+          <h4>Tech Stack</h4>
+          <div class="tag-row" id="pmTags"></div>
+        </div>
+        <div class="modal-footer">
+          <a id="pmGithub" href="https://github.com/Vlinchan" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            <i class="bx bxl-github"></i>
+            <span>View Code on GitHub</span>
+          </a>
+          <button type="button" class="btn btn-ghost btn-sm" id="pmCloseBottom">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    <script async src="https://unpkg.com/es-module-shims@1.10.0/dist/es-module-shims.js"></script>
+  <!-- ========== RESUME PREVIEW MODAL ========== -->
+  <div class="modal-backdrop hidden" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="rmTitle">
+    <div class="modal-panel modal-wide">
+      <div class="modal-head">
+        <h3 id="rmTitle"><i class="bx bx-file"></i> Resume Preview</h3>
+        <div class="modal-head-actions">
+          <a href="assets/Vinayaka_Linchan_Resume.pdf" download class="btn btn-primary btn-sm">
+            <i class="bx bx-download"></i>
+            <span>Download PDF</span>
+          </a>
+          <button type="button" class="icon-btn" id="rmClose" aria-label="Close resume"><i class="bx bx-x"></i></button>
+        </div>
+      </div>
+      <div class="modal-body resume-body">
+        <div class="resume-header">
+          <div>
+            <h2>Vinayaka Linchan HV</h2>
+            <p class="company-accent">AI &amp; ML Engineer · Software Developer · IT Admin</p>
+          </div>
+          <div class="resume-meta">
+            <span>github.com/Vlinchan</span>
+            <span>Bengaluru, Karnataka, India</span>
+          </div>
+        </div>
+        <div class="modal-block">
+          <h4>Work Experience</h4>
+          <div class="resume-item">
+            <div class="resume-item-top"><strong>IT Admin — CIM Tools Pvt. Ltd.</strong><span>Present</span></div>
+            <p>Managing enterprise networking tasks, infrastructure stability, connectivity, and day-to-day IT administration.</p>
+          </div>
+          <div class="resume-item">
+            <div class="resume-item-top"><strong>IT Manager — Goat Gaming Cafe (New BEL Road, Bengaluru)</strong><span>Aug – Nov</span></div>
+            <p>Managed customer operations, PC fleet updates, game patching &amp; troubleshooting across all rigs, local cafe networking, PS5 setups, controller pairing, and racing simulator rigs.</p>
+          </div>
+        </div>
+        <div class="modal-block">
+          <h4>Featured Projects</h4>
+          <ul>
+            <li><strong>Fashion Recommendation System:</strong> Computer Vision &amp; Diffusion Models for outfit matching and virtual try-on.</li>
+            <li><strong>AI Story Teller:</strong> Generative AI &amp; NLP interactive narrative builder in Python.</li>
+            <li><strong>Employee Performance Tracker:</strong> Native Android app in Kotlin, Room SQLite &amp; Firebase Auth.</li>
+            <li><strong>Pink Cat Game 2D Platformer:</strong> 2D Godot Engine platformer with responsive physics &amp; enemy avoidance.</li>
+          </ul>
+        </div>
+        <div class="modal-block">
+          <h4>Education</h4>
+          <p>Visvesvaraya Technological University (VTU)</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.165/build/three.module.js"
-      }
+  <!-- ========== COMMAND PALETTE (Ctrl+K / Cmd+K) ========== -->
+  <div class="modal-backdrop hidden cmd-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmd-panel">
+      <div class="cmd-input-row">
+        <i class="bx bx-search"></i>
+        <input type="text" id="cmdInput" placeholder="Type a command or jump to section..." />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <!-- ========== TOAST ========== -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <i class="bx bx-check-circle" id="toastIcon"></i>
+    <span id="toastText">Message sent! I'll get back to you soon</span>
+  </div>
+
+  <!-- Import Map for Three.js v0.165 (shared by animeModel.js & script.js) -->
+  <script async src="https://unpkg.com/es-module-shims@1.10.0/dist/es-module-shims.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.165/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165/examples/jsm/"
     }
-    </script>
+  }
+  </script>
 
-    <!--3D model-->
+  <!-- EmailJS Browser SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 
-    <script type="module" src="animeModel.js"></script>
+  <!-- 3D Hero Anime Character (./models/animeGirl.glb) -->
+  <script type="module" src="animeModel.js"></script>
 
-    <!-- EmailJS -->
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    <script src="script.js"></script>
-  </body>
+  <!-- Main Portfolio Logic, EmailJS & 3D Gaming Sandbox -->
+  <script type="module" src="script.js"></script>
+</body>
 </html>
